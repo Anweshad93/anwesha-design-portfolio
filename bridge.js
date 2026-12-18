@@ -22,6 +22,7 @@
   let audio, lastNote = -Infinity, lastPointer = null, lastVerticalBrush = 0;
   let soundEnabled = true;
   let enablingOnPress = false;
+  let audioUnlocked = false;
   toggle.hidden = !Audio;
 
   function updateSoundButton() {
@@ -34,8 +35,19 @@
       : 'Brush the curtain or pull a letter.';
   }
 
-  function activateSound() {
+  function activateSound(fromGesture = false) {
     if (!audio || !soundEnabled || audio.state === 'closed') return;
+    // On iOS, start a silent source during the tap itself to unlock output.
+    if (fromGesture && (!audioUnlocked || audio.state === 'interrupted')) {
+      try {
+        const source = audio.createBufferSource();
+        source.buffer = audio.createBuffer(1, 1, audio.sampleRate);
+        source.connect(audio.destination);
+        source.start(0);
+        source.onended = () => source.disconnect();
+        audioUnlocked = true;
+      } catch { /* A later gesture can retry the unlock. */ }
+    }
     if (audio.state !== 'running') audio.resume().then(updateSoundButton).catch(updateSoundButton);
     else updateSoundButton();
   }
@@ -52,13 +64,13 @@
   toggle.addEventListener('click', () => {
     if (enablingOnPress || (soundEnabled && audio?.state !== 'running')) {
       enablingOnPress = false;
-      activateSound();
+      activateSound(true);
       return;
     }
     enablingOnPress = false;
     soundEnabled = !soundEnabled;
     if (soundEnabled) {
-      activateSound();
+      activateSound(true);
     } else if (audio?.state === 'running') {
       audio.suspend().catch(() => {});
     }
@@ -76,13 +88,13 @@
     if (soundEnabled && audio?.state !== 'running') activateSound();
   }, {passive:true});
   document.addEventListener('pointerdown', event => {
-    if (event.target !== toggle) activateSound();
+    if (event.target !== toggle) activateSound(true);
   }, {capture:true});
   document.addEventListener('pointerup', event => {
-    if (event.target !== toggle) activateSound();
+    if (event.target !== toggle) activateSound(true);
   }, {capture:true});
   document.addEventListener('keydown', event => {
-    if (event.target !== toggle) activateSound();
+    if (event.target !== toggle) activateSound(true);
   }, {capture:true});
   function chime(index) {
     if (!soundEnabled || audio?.state !== 'running' || audio.currentTime - lastNote < .07) return;
@@ -269,12 +281,21 @@
     const root=grab.rope[0];
     const dx=event.clientX-box.left-root.x, dy=event.clientY-box.top-root.y;
     const ratio=Math.min(1,grab.index*step/(Math.hypot(dx,dy)||1));
+    const previousX=grab.x, previousY=grab.y;
     grab.x=root.x+dx*ratio; grab.y=root.y+dy*ratio;
     wake(grab.rope);
+    // Touch has no hover: sound the held string as the finger pulls it.
+    if (event.pointerType === 'touch' && previousX !== undefined &&
+        Math.hypot(grab.x - previousX, grab.y - previousY) >= 6 &&
+        performance.now() - (grab.lastTouchNote || 0) >= 180) {
+      grab.lastTouchNote = performance.now();
+      chime(selected);
+    }
   }
   canvas.addEventListener('pointerdown',event=>{
     if(grab) return;
     const box=canvas.getBoundingClientRect();
+    if (event.pointerType === 'touch') lastPointer = {x:event.clientX-box.left, y:event.clientY-box.top};
     let nearest=22;
     ropes.forEach((rope,i)=>rope.forEach((p,j)=>{
       const distance=Math.hypot(event.clientX-box.left-p.x,event.clientY-box.top-p.y);
@@ -380,6 +401,7 @@
   canvas.addEventListener('pointermove', event => { brush(event); move(event); });
   canvas.addEventListener('lostpointercapture',()=>{
     grab=null;
+    lastPointer=null;
     if(reduced.matches) resize();
   });
   canvas.addEventListener('keydown',event=>{
