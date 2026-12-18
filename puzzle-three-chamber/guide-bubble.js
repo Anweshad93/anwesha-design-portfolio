@@ -1,4 +1,4 @@
-import { projectGuidePoint, guideScreenBounds, placeGuideMessage, projectWorldBox, resetGuideMessagePlacement } from '../journey-ui/guide-layout.js?v=5';
+import { projectGuidePoint, guideScreenBounds, placeGuideMessage, projectWorldBox, resetGuideMessagePlacement } from '../journey-ui/guide-layout.js?v=mobile-layout-20261218g';
 
 export function createGuideBubble(THREE, camera, container, bubble) {
   let position = null, traveller = null, landmark = null;

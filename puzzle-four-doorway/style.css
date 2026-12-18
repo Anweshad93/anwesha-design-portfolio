@@ -8,3 +8,17 @@
 /* Keep the arch close-up in the same column as the settings, after the
    progress bar. The flex layout grows as icons wrap on smaller screens. */
 #game .top-actions > #arch-panel { position: relative; top: auto; right: auto; flex: 0 0 100%; width: 100%; max-width: 250px; margin-top: 4px; }
+
+/* On a portrait phone the arch has its own space above the action buttons,
+   instead of sharing the settings row with the objective. */
+@media (max-width:700px) and (orientation:portrait){
+  #game .top-actions > #arch-panel {position:fixed;left:50%;right:auto;top:auto;bottom:112px;transform:translateX(-50%);width:min(210px,calc(100vw - 24px));max-width:210px;max-height:35dvh;overflow-y:auto;margin:0}
+}
+@media (max-width:900px) and (max-height:500px) and (orientation:landscape){
+  #game:has(#arch-panel:not([hidden])) .hud .objective {position:relative;max-height:23dvh;padding-right:120px}
+  #game:has(#arch-panel:not([hidden])) .hud .objective #hint {position:absolute;right:10px;top:50%;transform:translateY(-50%);margin:0}
+  #game .top-actions > #arch-panel {position:fixed;left:50%;right:auto;top:auto;bottom:68px;transform:translateX(-50%);width:min(210px,calc(100vw - 24px));max-width:210px;max-height:max(60px,calc(100dvh - 210px));overflow-y:auto;margin:0}
+  #game .arch-panel p {font-size:.58rem;line-height:1.2;margin:3px 0}
+  #game .arch-panel svg {width:50px;height:38px;margin:0 auto}
+  #game:has(#arch-panel:not([hidden])) .guide {position:fixed;left:8px!important;top:auto!important;bottom:68px!important;width:min(160px,max(90px,calc((100vw - 226px)/2)))!important;max-height:max(60px,calc(100dvh - 210px));overflow-y:auto}
+}

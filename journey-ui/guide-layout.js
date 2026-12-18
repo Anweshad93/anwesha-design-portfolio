@@ -29,7 +29,8 @@ function rectOf(element, root) {
 }
 
 function uiRects(container, ignore = null) {
-  return UI_SELECTORS.flatMap(selector=>Array.from(container.querySelectorAll(selector), element=>element === ignore ? null : rectOf(element,container))).filter(Boolean);
+  const selectors=container.clientWidth<=700 ? [...UI_SELECTORS,'#reflection-puzzle','#prompt'] : UI_SELECTORS;
+  return selectors.flatMap(selector=>Array.from(container.querySelectorAll(selector), element=>element === ignore ? null : rectOf(element,container))).filter(Boolean);
 }
 
 // Keep the red-button cue near its target without letting it cover any of the
@@ -40,6 +41,12 @@ export function placeWheelCue(container, cue, anchor) {
   const w=cue.offsetWidth,h=cue.offsetHeight;
   if(!w||!h)return;
   const obstacles=uiRects(container,cue);
+  // On phones the guide and the button cue can both appear at once.
+  // Keep the cue clear even after the guide's message has settled in place.
+  if(width<=700 || (width<=950 && height<=500 && width>height)){
+    const guideMessage=rectOf(container.querySelector('#guide-speech'),container);
+    if(guideMessage)obstacles.push(guideMessage);
+  }
   const xs=[anchor.x-w/2,pad,(width-w)/2,width-w-pad];
   const ys=[anchor.y-h,pad,height-h-pad];
   for(const box of obstacles){
@@ -101,6 +108,7 @@ export function chooseGuidePosition(THREE,camera,container,preferred,traveller,e
 export function placeGuideMessage(container,bubble,anchor,guide,traveller=null,extraRects=[],options={}) {
   const width=container.clientWidth,height=container.clientHeight,pad=8;
   const compact=width<=700 && height>width;
+  const shortLandscape=width<=950 && height<=500 && width>height;
   const nearGuide = Boolean(options.nearGuide);
   bubble.style.width=compact?`${Math.min(nearGuide?190:340,Math.max(100,width-16))}px`:'';
   bubble.style.maxWidth=compact?'calc(100% - 16px)':'';
@@ -123,6 +131,13 @@ export function placeGuideMessage(container,bubble,anchor,guide,traveller=null,e
     {left:anchor.x-w/2,top:guide.bottom+gap,side:'below'}
   ];
   const candidates=compact&&!nearGuide?[{left:(width-w)/2,top:dockTop,side:'below'},...preferred]:preferred;
+  if(shortLandscape && nearGuide){
+    for(const left of [pad,width-w-pad]){
+      for(const top of [pad,dockTop,...obstacles.map(box=>box.bottom+pad)]){
+        candidates.push({left,top,side:'below'});
+      }
+    }
+  }
   // Corners and edge positions provide alternatives when a nearby placement
   // would cover a credit popover or a puzzle's interactive panel.
   // The first chapter asks the player to read a character speaking in the

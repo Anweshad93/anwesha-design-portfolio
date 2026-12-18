@@ -824,3 +824,24 @@ button {
     animation: none;
   }
 }
+
+/* Keep the settings and the courtyard instructions in separate phone rows. */
+@media (max-width:700px) and (orientation:portrait){
+  #game .hud{gap:8px;padding:10px}
+  #game .hud .game-actions{order:-1;justify-content:flex-end;align-items:center;gap:4px}
+  #game .hud .game-actions > .journey-chapter-progress{flex:0 0 56px;width:56px;max-width:56px}
+  #game .hud .objective-card{width:100%;padding:10px 12px}
+  #game .hud .objective-meta{margin-bottom:4px}
+  #game .hud .memory-line{margin-top:6px;padding-top:6px}
+}
+
+/* Short, sideways phone screens keep the instructions readable in a compact,
+   scrollable card instead of covering the entire courtyard. */
+@media (orientation:landscape) and (max-height:500px) and (max-width:950px){
+  #game .hud{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:6px 10px}
+  #game .hud .game-actions{order:-1;width:100%;justify-content:flex-end;align-items:center;gap:4px}
+  #game .hud .game-actions > .journey-chapter-progress{flex:0 0 64px;width:64px;max-width:64px}
+  #game .hud .objective-card{width:100%;max-width:none;max-height:36dvh;overflow-y:auto;overscroll-behavior:contain;pointer-events:auto;padding:7px 10px}
+  #game .hud .objective-meta{margin-bottom:3px}
+  #game .hud .memory-line{margin-top:4px;padding-top:4px}
+}

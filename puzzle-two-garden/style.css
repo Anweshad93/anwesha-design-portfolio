@@ -25,3 +25,26 @@
 .controls button:not([hidden]){animation:garden-action-appear 320ms ease-out}
 @keyframes garden-action-appear{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.controls button:not([hidden]){animation:none}}
+
+/* On phones, give the objective its own row beneath the game settings. */
+@media (max-width:700px) and (orientation:portrait){
+  #game .hud{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  #game .hud .top-actions{order:-1;display:flex;justify-content:flex-end;align-items:center;width:100%;max-width:none;gap:4px}
+  #game .hud .objective{width:100%;max-width:none;padding:10px 12px}
+  #game .hud .objective-heading{display:flex;flex-wrap:wrap;gap:4px 10px}
+  #game .hud .objective-heading .world{margin:0;white-space:normal}
+  #game .hud .top-actions > .journey-chapter-progress{width:56px;max-width:56px;flex-basis:56px}
+  #game .hud .top-actions > .credits > p{width:min(255px,calc(100vw - 20px))}
+}
+
+/* Keep the instructions readable on a phone held sideways. Long clues
+   scroll within the card, leaving room for the scene and controls. */
+@media (orientation:landscape) and (max-height:500px) and (max-width:950px){
+  #game{min-height:0}
+  #game .hud{inset:6px 10px auto;display:flex;flex-direction:column;align-items:stretch;gap:6px}
+  #game .hud .top-actions{order:-1;display:flex;justify-content:flex-end;align-items:center;width:100%;max-width:none;gap:4px}
+  #game .hud .top-actions > .journey-chapter-progress{flex:0 0 64px;width:64px;max-width:64px}
+  #game .hud .objective{width:100%;max-width:none;max-height:36dvh;overflow-y:auto;overscroll-behavior:contain;padding:7px 10px}
+  #game .hud .objective-heading{display:flex;flex-wrap:wrap;gap:4px 10px}
+  #game .hud .objective-heading .world{margin:0;white-space:normal}
+}

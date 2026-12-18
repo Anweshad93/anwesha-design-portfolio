@@ -2,7 +2,7 @@ import * as THREE from '../game-demo/vendor/three.module.js';
 import {createTraveler} from '../the-unfaithful-reflection-first-draft/traveler3d.js';
 import {createInhabitant, createGroundProbe} from './inhabitants.js?v=4';
 import {createGuide} from '../puzzle-two-garden/guide.js?v=visible-1';
-import {createGuideBubble} from '../puzzle-four-doorway/guide-bubble.js?v=traveller-clear-1';
+import {createGuideBubble} from '../puzzle-four-doorway/guide-bubble.js?v=mobile-layout-20261218g';
 import {createGardenSounds} from '../puzzle-three-chamber/sounds.js';
 import {createFinaleMusic} from './music-opening-loop.js?v=1';
 import {createSanctuaryReflection} from './sanctuary-reflection.js?v=7';

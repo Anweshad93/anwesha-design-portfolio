@@ -1,12 +1,12 @@
 import {registerMusicHandoff} from '../journey-ui/audio-handoff.js?v=3';
 import {createMusicFadeIn} from '../journey-ui/music-fade-in.js?v=1';
 import { dismissOpening } from '../journey-ui/opening-transition.js?v=1';
-import { chooseGuidePosition, projectWorldBox } from '../journey-ui/guide-layout.js?v=1';
+import { chooseGuidePosition, projectWorldBox } from '../journey-ui/guide-layout.js?v=mobile-layout-20261218g';
 import * as THREE from '../game-demo/vendor/three.module.js';
 import { createTraveler } from '../the-unfaithful-reflection-first-draft/traveler3d.js';
 import { createGardenWorld } from './world.js?v=tree-key-6';
 import { createGuide } from './guide.js?v=visible-1';
-import { createGuideBubble } from './guide-bubble.js?v=attached-1';
+import { createGuideBubble } from './guide-bubble.js?v=mobile-layout-20261218g';
 import { createStonePuzzle } from './stones.js?v=reflections-3';
 import { createGardenMotion } from './motion.js?v=landing-4';
 import { createTwoHandCarry } from './carry.js?v=two-hands-1';

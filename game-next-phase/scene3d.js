@@ -1,5 +1,5 @@
 import { registerMusicHandoff } from '../journey-ui/audio-handoff.js?v=3';
-import { chooseGuidePosition, projectGuidePoint, guideScreenBounds, placeGuideMessage, placeWheelCue, projectWorldBox, resetGuideMessagePlacement } from '../journey-ui/guide-layout.js?v=4';
+import { chooseGuidePosition, projectGuidePoint, guideScreenBounds, placeGuideMessage, placeWheelCue, projectWorldBox, resetGuideMessagePlacement } from '../journey-ui/guide-layout.js?v=mobile-layout-20261218g';
 import * as THREE from "../game-demo/vendor/three.module.js";
 import { createFortressWorld } from "./fortress-world.js?v=foot-support-2";
 import { createTraveler } from "./traveler3d.js?v=footsteps-2";

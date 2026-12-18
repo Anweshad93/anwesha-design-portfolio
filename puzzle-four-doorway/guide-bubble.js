@@ -1,4 +1,4 @@
-import { projectGuidePoint, guideScreenBounds, placeGuideMessage, projectWorldBox, resetGuideMessagePlacement } from '../journey-ui/guide-layout.js?v=4';
+import { projectGuidePoint, guideScreenBounds, placeGuideMessage, projectWorldBox, resetGuideMessagePlacement } from '../journey-ui/guide-layout.js?v=mobile-layout-20261218g';
 
 export function createGuideBubble(THREE, camera, container, bubble) {
   let position = null, traveller = null, landmark = null, travellerBounds = null;
@@ -23,7 +23,8 @@ export function createGuideBubble(THREE, camera, container, bubble) {
       const current={left:x,top:y,right:x+w,bottom:y+h};
       if (w && h && Number.isFinite(x) && Number.isFinite(y) && overlap(current,personRect)) {
         const parent=container.getBoundingClientRect();
-        const obstacles=['.objective','.top-actions','.controls','#arch-panel','.credits[open] > p','.music-credits[open] > p']
+        const obstacles=['.objective','.top-actions','.controls','#arch-panel','.credits[open] > p','.music-credits[open] > p',
+          ...(container.clientWidth<=700 && (container.clientHeight>container.clientWidth || container.clientHeight<=500) ? ['#reflection-puzzle','#water-clue','#seal-clue','#prompt'] : [])]
           .flatMap(s=>Array.from(container.querySelectorAll(s))).filter(el=>!el.hidden&&getComputedStyle(el).display!=='none'&&getComputedStyle(el).visibility!=='hidden')
           .map(el=>{const r=el.getBoundingClientRect();return {left:r.left-parent.left,right:r.right-parent.left,top:r.top-parent.top,bottom:r.bottom-parent.top};});
         const candidates=[[x,personRect.bottom+8],[x,personRect.top-h-8],[personRect.right+8,y],[personRect.left-w-8,y]];

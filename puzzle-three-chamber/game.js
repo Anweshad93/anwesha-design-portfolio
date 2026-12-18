@@ -1,6 +1,6 @@
 import {registerMusicHandoff} from '../journey-ui/audio-handoff.js?v=2';
 import { dismissOpening } from '../journey-ui/opening-transition.js?v=1';
-import { chooseGuidePosition, projectWorldBox } from '../journey-ui/guide-layout.js?v=5';
+import { chooseGuidePosition, projectWorldBox } from '../journey-ui/guide-layout.js?v=mobile-layout-20261218g';
 import * as THREE from '../game-demo/vendor/three.module.js';
 import {createTraveler} from '../the-unfaithful-reflection-first-draft/traveler3d.js';
 import {createGardenMotion} from './motion.js?v=landing-smooth-1';
@@ -8,7 +8,7 @@ import {createMemoryGesture} from './memory-gesture.js';
 import {createTwoHandCarry} from '../puzzle-two-garden/carry.js';
 import {createGardenSounds} from './sounds.js?v=quake-1';
 import {createGuide} from '../puzzle-two-garden/guide.js?v=visible-1';
-import {createGuideBubble} from './guide-bubble.js?v=water-clue-1';
+import {createGuideBubble} from './guide-bubble.js?v=mobile-layout-20261218g';
 import {createMemoryMural} from './memory-mural.js?v=gentle-stones-1';
 import { createChapterProgress } from '../journey-ui/chapter-progress.js?v=2';
 import {mountJournal} from '../journey-journal/journal.js?v=garden-art-20261127';

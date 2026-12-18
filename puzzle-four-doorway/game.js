@@ -1,11 +1,11 @@
 import { dismissOpening } from '../journey-ui/opening-transition.js?v=1';
-import { chooseGuidePosition, guideScreenBounds, projectWorldBox } from '../journey-ui/guide-layout.js?v=1';
+import { chooseGuidePosition, guideScreenBounds, projectWorldBox } from '../journey-ui/guide-layout.js?v=mobile-layout-20261218g';
 import * as THREE from '../game-demo/vendor/three.module.js';
 import {createTraveler} from '../the-unfaithful-reflection-first-draft/traveler3d.js';
 import {createTwoHandCarry} from '../puzzle-two-garden/carry.js';
 import {createGardenSounds} from '../puzzle-three-chamber/sounds.js';
 import {createGuide} from '../puzzle-two-garden/guide.js?v=visible-1';
-import {createGuideBubble} from './guide-bubble.js?v=traveller-clear-1';
+import {createGuideBubble} from './guide-bubble.js?v=mobile-layout-20261218g';
 import {advanceWalking} from './walk-motion.js';
 import {createDreamAtmosphere} from './dream-atmosphere.js?v=door-alignment-1';
 import {createMissingDoorVisual} from './missing-door-visual.js?v=door-alignment-2';
